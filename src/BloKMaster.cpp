@@ -797,7 +797,7 @@ struct SpectrumDisplay : MasterDisplayBase {
         float ff[5] = {50.f, 200.f, 1000.f, 4000.f, 16000.f};
         for (int k = 0; k < 5; k++) {
             float pos = std::log(ff[k] / 30.f) / std::log(16000.f / 30.f);
-            text(a, sx + sw * pos, sy + sh + 8.f, fl[k], 6.5f, nvgRGBA(255, 180, 90, 120), NVG_ALIGN_CENTER | NVG_ALIGN_TOP);
+            text(a, sx + sw * pos, sy + sh + 8.f, fl[k], 6.5f, nvgRGBA(255, 180, 90, 190), NVG_ALIGN_CENTER | NVG_ALIGN_TOP);
         }
         // loudness readout
         float lm = module ? module->disp.lufsM : -14.2f, ls = module ? module->disp.lufsS : -13.8f;
@@ -808,7 +808,7 @@ struct SpectrumDisplay : MasterDisplayBase {
         float val[4] = {lm, ls, li, pk};
         for (int k = 0; k < 4; k++) {
             float x = 4.f + colW * (k + 0.5f);
-            text(a, x, y0, nm[k], 6.f, nvgRGBA(255, 180, 90, 120), NVG_ALIGN_CENTER | NVG_ALIGN_TOP);
+            text(a, x, y0, nm[k], 6.f, nvgRGBA(255, 180, 90, 190), NVG_ALIGN_CENTER | NVG_ALIGN_TOP);
             if (val[k] < -69.f) snprintf(b, sizeof b, "--");
             else snprintf(b, sizeof b, "%.1f", val[k]);
             NVGcolor c = (k == 3 && val[k] > -0.5f) ? nvgRGBA(255, 70, 50, 255) : AMB();
@@ -833,7 +833,7 @@ struct MeterDisplay : MasterDisplayBase {
         nvgBeginPath(a.vg);
         if (fromTop) nvgRoundedRect(a.vg, x, y, w, fh, 1.5f); else nvgRoundedRect(a.vg, x, y + h - fh, w, fh, 1.5f);
         nvgFillColor(a.vg, c); nvgFill(a.vg);
-        text(a, x + w * 0.5f, y + h + 2.f, label, 6.f, nvgRGBA(255, 180, 90, 140), NVG_ALIGN_CENTER | NVG_ALIGN_TOP);
+        text(a, x + w * 0.5f, y + h + 2.f, label, 6.f, nvgRGBA(255, 180, 90, 190), NVG_ALIGN_CENTER | NVG_ALIGN_TOP);
     }
     void drawLayer(const DrawArgs& a, int layer) override {
         if (layer != 1) return;
@@ -861,8 +861,8 @@ struct MeterDisplay : MasterDisplayBase {
             }
         }
         nvgResetScissor(a.vg);
-        text(a, 6.f, 5.f, "L", 6.f, nvgRGBA(255, 180, 90, 110), NVG_ALIGN_LEFT | NVG_ALIGN_TOP);
-        text(a, 2.f + cs, 5.f, "R", 6.f, nvgRGBA(255, 180, 90, 110), NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
+        text(a, 6.f, 5.f, "L", 6.f, nvgRGBA(255, 180, 90, 190), NVG_ALIGN_LEFT | NVG_ALIGN_TOP);
+        text(a, 2.f + cs, 5.f, "R", 6.f, nvgRGBA(255, 180, 90, 190), NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
         nvgRestore(a.vg);
 
         // --- correlation bar under the scope ---
@@ -872,9 +872,9 @@ struct MeterDisplay : MasterDisplayBase {
         float mid = 4.f + cs * 0.5f, px = mid + corr * cs * 0.5f;
         nvgBeginPath(a.vg); nvgRect(a.vg, std::min(mid, px), by, std::fabs(px - mid), bh);
         nvgFillColor(a.vg, corr >= 0.f ? nvgRGBA(120, 220, 90, 230) : nvgRGBA(255, 70, 50, 230)); nvgFill(a.vg);
-        text(a, 4.f, by + bh + 2.f, "-1", 6.f, nvgRGBA(255, 180, 90, 120), NVG_ALIGN_LEFT | NVG_ALIGN_TOP);
-        text(a, 4.f + cs * 0.5f, by + bh + 2.f, "CORR", 6.f, nvgRGBA(255, 180, 90, 120), NVG_ALIGN_CENTER | NVG_ALIGN_TOP);
-        text(a, 4.f + cs, by + bh + 2.f, "+1", 6.f, nvgRGBA(255, 180, 90, 120), NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
+        text(a, 4.f, by + bh + 2.f, "-1", 6.f, nvgRGBA(255, 180, 90, 190), NVG_ALIGN_LEFT | NVG_ALIGN_TOP);
+        text(a, 4.f + cs * 0.5f, by + bh + 2.f, "CORR", 6.f, nvgRGBA(255, 180, 90, 190), NVG_ALIGN_CENTER | NVG_ALIGN_TOP);
+        text(a, 4.f + cs, by + bh + 2.f, "+1", 6.f, nvgRGBA(255, 180, 90, 190), NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
 
         // --- level + GR bars (right) ---
         float bx0 = cs + 12.f, bwid = (W - bx0 - 4.f) / 5.f - 2.f, bTop = 4.f, bH = H - 22.f;
@@ -976,7 +976,7 @@ struct DynamicsTracker : MasterDisplayBase {
             nvgBeginPath(a.vg); nvgMoveTo(a.vg, sx, yOf(v)); nvgLineTo(a.vg, sx + sw, yOf(v)); nvgStroke(a.vg);
             if (i % labelEvery || v < bot + 1.f) continue;
             snprintf(b, sizeof b, plus && v > 0.f ? "+%d" : "%d", (int) v);
-            text(a, sx + 1.f, yOf(v) + 1.f, b, 6.f, nvgRGBA(255, 180, 90, 110), NVG_ALIGN_LEFT | NVG_ALIGN_TOP);
+            text(a, sx + 1.f, yOf(v) + 1.f, b, 6.f, nvgRGBA(255, 180, 90, 190), NVG_ALIGN_LEFT | NVG_ALIGN_TOP);
         }
     }
     void tag(const DrawArgs& a, float x, float y, const char* s, NVGcolor c, int align) {
@@ -993,7 +993,7 @@ struct DynamicsTracker : MasterDisplayBase {
         nvgResetScissor(a.vg);          // the readout sits below the clipped plot area
         for (int k = 0; k < 4; k++) {
             float x = 4.f + colW * (k + 0.5f), v = std::fabs(val[k]) < 0.05f ? 0.f : val[k];     // no "-0.0"
-            text(a, x, y0, nm[k], 6.f, nvgRGBA(255, 180, 90, 120), NVG_ALIGN_CENTER | NVG_ALIGN_TOP);
+            text(a, x, y0, nm[k], 6.f, nvgRGBA(255, 180, 90, 190), NVG_ALIGN_CENTER | NVG_ALIGN_TOP);
             if (v < -69.f) snprintf(b, sizeof b, "--");
             else snprintf(b, sizeof b, "%.1f%s", v, unit[k]);
             text(a, x, y0 + 6.5f, b, 8.5f, hot[k] ? nvgRGBA(255, 70, 50, 255) : AMB(), NVG_ALIGN_CENTER | NVG_ALIGN_TOP);
@@ -1013,8 +1013,8 @@ struct DynamicsTracker : MasterDisplayBase {
         grFill(a, &TrackFrame::limGr, nvgRGBA(255, 70, 50, 45));
         curve(a, &TrackFrame::limGr, true, nvgRGBA(255, 70, 50, 255), 1.2f);
         tag(a, sx + sw - 1.f, yOf(ceilDb) - 1.f, "CEIL", nvgRGBA(255, 70, 50, 200), NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
-        tag(a, sx + sw - 1.f, yOf(thrDb) + 1.f, "THR", AMB(150), NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
-        tag(a, sx + sw - 1.f, sy + sh - 2.f, "IN", AMB(120), NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
+        tag(a, sx + sw - 1.f, yOf(thrDb) + 1.f, "THR", AMB(190), NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
+        tag(a, sx + sw - 1.f, sy + sh - 2.f, "IN", AMB(190), NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
         tag(a, sx + sw - 13.f, sy + sh - 2.f, "OUT", nvgRGBA(255, 200, 100, 230), NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
         const char* nm[4] = {"LIM GR", "MAX GR", "CEIL", "OUT PK"};
         const char* un[4] = {"", "", "", ""};
@@ -1032,8 +1032,8 @@ struct DynamicsTracker : MasterDisplayBase {
         hline(a, yOf(thrDb), AMB(150), true);
         grFill(a, &TrackFrame::compGr, nvgRGBA(255, 140, 30, 45));
         curve(a, &TrackFrame::compGr, true, nvgRGBA(255, 140, 30, 255), 1.2f);
-        tag(a, sx + sw - 1.f, yOf(thrDb) + 1.f, "THR", AMB(150), NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
-        tag(a, sx + sw - 1.f, sy + sh - 2.f, ext ? "SC" : "DET", AMB(120), NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
+        tag(a, sx + sw - 1.f, yOf(thrDb) + 1.f, "THR", AMB(190), NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
+        tag(a, sx + sw - 1.f, sy + sh - 2.f, ext ? "SC" : "DET", AMB(190), NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
         tag(a, sx + sw - 17.f, sy + sh - 2.f, "OUT", nvgRGBA(255, 200, 100, 230), NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
         const char* nm[4] = {"CMP GR", "MAX GR", "THR", "RATIO"};
         const char* un[4] = {"", "", "", ":1"};
@@ -1053,7 +1053,7 @@ struct DynamicsTracker : MasterDisplayBase {
         tag(a, sx + sw - 11.f, sy + sh - 2.f, "MID", cm, NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
         tag(a, sx + sw - 27.f, sy + sh - 2.f, "LOW", cl, NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
         float amt = param(BlokMaster::MB_PARAM, 0.5f);
-        if (amt < 0.001f) text(a, sx + sw * 0.5f, sy + sh * 0.3f, "LEVELER OFF", 7.f, AMB(110), NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE);
+        if (amt < 0.001f) text(a, sx + sw * 0.5f, sy + sh * 0.3f, "LEVELER OFF", 7.f, AMB(190), NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE);
         const char* nm[4] = {"LOW", "MID", "HIGH", "AMOUNT"};
         const char* un[4] = {"", "", "", "%"};
         float val[4] = {last(&TrackFrame::mbLo, 0.f), last(&TrackFrame::mbMid, 0.f), last(&TrackFrame::mbHi, 0.f), amt * 100.f};
@@ -1070,7 +1070,7 @@ struct DynamicsTracker : MasterDisplayBase {
         tag(a, sx + sw - 1.f, yOf(-14.f) - 1.f, "-14", nvgRGBA(120, 220, 90, 180), NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
         if (integ > -69.f) {
             hline(a, yOf(integ), AMB(150), false);
-            tag(a, sx + sw - 1.f, yOf(integ) + 1.f, "INT", AMB(150), NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
+            tag(a, sx + sw - 1.f, yOf(integ) + 1.f, "INT", AMB(190), NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
         }
         tag(a, sx + sw - 1.f, sy + sh - 2.f, "MOM", nvgRGBA(255, 240, 200, 200), NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
         tag(a, sx + sw - 17.f, sy + sh - 2.f, "SHORT", nvgRGBA(255, 200, 100, 230), NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
@@ -1124,7 +1124,7 @@ struct ToneDisplay : MasterDisplayBase {
         const float F0 = 30.f, F1 = 16000.f, R = 12.f;
         auto fx = [&](float f) { return sx + sw * std::log(f / F0) / std::log(F1 / F0); };
         auto gy = [&](float db) { return sy + sh * 0.5f - fclamp(db, -R, R) / R * sh * 0.5f; };
-        NVGcolor dim = nvgRGBA(255, 180, 90, 120);
+        NVGcolor dim = nvgRGBA(255, 180, 90, 190);
 
         // the same filters process() runs, from the current knob values
         float sr = module ? module->sr : 48000.f;
@@ -1150,8 +1150,8 @@ struct ToneDisplay : MasterDisplayBase {
             nvgStrokeColor(a.vg, nvgRGBA(255, 180, 90, k == 0 ? 60 : 28));
             nvgBeginPath(a.vg); nvgMoveTo(a.vg, sx, gy(k * 6.f)); nvgLineTo(a.vg, sx + sw, gy(k * 6.f)); nvgStroke(a.vg);
         }
-        text(a, sx + 1.f, gy(12.f) + 1.f, "+12", 6.f, nvgRGBA(255, 180, 90, 90), NVG_ALIGN_LEFT | NVG_ALIGN_TOP);
-        text(a, sx + 1.f, gy(-12.f) - 1.f, "-12", 6.f, nvgRGBA(255, 180, 90, 90), NVG_ALIGN_LEFT | NVG_ALIGN_BOTTOM);
+        text(a, sx + 1.f, gy(12.f) + 1.f, "+12", 6.f, nvgRGBA(255, 180, 90, 190), NVG_ALIGN_LEFT | NVG_ALIGN_TOP);
+        text(a, sx + 1.f, gy(-12.f) - 1.f, "-12", 6.f, nvgRGBA(255, 180, 90, 190), NVG_ALIGN_LEFT | NVG_ALIGN_BOTTOM);
 
         // leveler bands, drawn like a multiband compressor's: each band's response (LR4: low-pass at LOW,
         // band-pass MID LO .. MID HI, high-pass at HIGH) as a trapezoid, its flat top riding the band's live gain
@@ -1217,7 +1217,7 @@ struct ToneDisplay : MasterDisplayBase {
         // frequency ticks (same as the analyzer)
         const char* fl[5] = {"50", "200", "1k", "4k", "16k"};
         const float ff[5] = {50.f, 200.f, 1000.f, 4000.f, 16000.f};
-        for (int k = 0; k < 5; k++) text(a, fx(ff[k]), sy + sh + 2.f, fl[k], 6.f, nvgRGBA(255, 180, 90, 100), NVG_ALIGN_CENTER | NVG_ALIGN_TOP);
+        for (int k = 0; k < 5; k++) text(a, fx(ff[k]), sy + sh + 2.f, fl[k], 6.f, nvgRGBA(255, 180, 90, 190), NVG_ALIGN_CENTER | NVG_ALIGN_TOP);
 
         // readout: the tone knobs
         char b[6][16];
@@ -1250,10 +1250,9 @@ struct BlokMasterWidget : ModuleWidget {
         using namespace rack::componentlibrary;
         const float W = BML::PANEL_W;
 
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(3.5f, 3.5f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(W - 3.5f, 3.5f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(3.5f, 125.f))));
-        addChild(createWidgetCentered<SocketScrew>(mm2px(Vec(W - 3.5f, 125.f))));
+        // Panel polish (Nov 29 2026): VCV screw spots + NoiZee ToYz lettering on the bottom rail
+        addStdScrews(this);
+        addNztFooter(this);
 
         auto knob = [&](int col, int row, int id) {
             addParam(createParamCentered<RoundSmallBlackKnob>(mm2px(Vec(BML::KX[col], BML::KY[row])), module, id));
