@@ -1296,6 +1296,7 @@ struct BlokMasterWidget : ModuleWidget {
         addInput(createInputCentered<BlackJack>(mm2px(Vec(BML::IN_X[0], BML::IO_Y)), module, BlokMaster::IN_L_INPUT));
         addInput(createInputCentered<BlackJack>(mm2px(Vec(BML::IN_X[1], BML::IO_Y)), module, BlokMaster::IN_R_INPUT));
         addInput(createInputCentered<BlackJack>(mm2px(Vec(BML::IN_X[2], BML::IO_Y)), module, BlokMaster::SIDECHAIN_INPUT));
+        addOutPlate(this, 138.98f, 102.98f, 159.02f, 117.2f);   // output plate (Nov 29 2026): L OUT R
         addOutput(createOutputCentered<BlackJack>(mm2px(Vec(BML::OUT_X[0], BML::IO_Y)), module, BlokMaster::OUT_L_OUTPUT));
         addOutput(createOutputCentered<BlackJack>(mm2px(Vec(BML::OUT_X[1], BML::IO_Y)), module, BlokMaster::OUT_R_OUTPUT));
 
