@@ -3,7 +3,7 @@
 A free VCV Rack 2 module by **NoiZee ToyZ**, part of **[SynTHBloK](https://github.com/NoiZeeToyZ/SynTHBloK)**.
 
 > **To use it, install SynTHBloK.** This repo shows the module's code, pictures and history. The module itself ships
-> in SynTHBloK 2.4.1, the one free plugin with all 31 NoiZee ToyZ modules, so it never shows up twice in your rack.
+> in SynTHBloK 2.4.3, the one free plugin with all 31 NoiZee ToyZ modules, so it never shows up twice in your rack.
 > In VCV Rack: **Library**, search **SynTHBloK**, **Add**. Or download it from the [SynTHBloK releases](https://github.com/NoiZeeToyZ/SynTHBloK/releases).
 
 <img src="images/BlokMaster.png" height="380" alt="BloKMaster in VCV Rack">
@@ -88,7 +88,7 @@ A full mastering strip for the end of your patch: tone, compression, multiband, 
 
 ## In this repo
 
-Module: **BloKMaster**. Code as in SynTHBloK 2.4.1:
+Module: **BloKMaster**. Code as in SynTHBloK 2.4.3:
 
 - [`src/BloKMaster.cpp`](src/BloKMaster.cpp)
 - [`src/BloKMaster_layout.hpp`](src/BloKMaster_layout.hpp)
@@ -96,7 +96,10 @@ Module: **BloKMaster**. Code as in SynTHBloK 2.4.1:
 - [`src/JackRings.hpp`](src/JackRings.hpp)
 - [`src/ModulePictures.hpp`](src/ModulePictures.hpp)
 - [`src/NztGrayKnob.hpp`](src/NztGrayKnob.hpp)
+- [`src/NztLook.hpp`](src/NztLook.hpp)
+- [`src/NztSoftKey.hpp`](src/NztSoftKey.hpp)
 - [`src/NztTitleFont.hpp`](src/NztTitleFont.hpp)
+- [`src/NztWordKey.hpp`](src/NztWordKey.hpp)
 - [`src/OledUi.hpp`](src/OledUi.hpp)
 - [`src/plugin.hpp`](src/plugin.hpp)
 
